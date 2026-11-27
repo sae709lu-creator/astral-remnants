@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星界餘燼 官方網站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: in-universe official site of a holographic MMORPG, grand but warm
+   IDEA: the game's own launcher/portal — gold-framed system windows over night skies
+   PICTURE: 4.0 key art hero, an interactive drawn map of Aetherland, region art cards
+   COLOUR and TYPE: star-night navy, ember gold, ice-cyan accent; Noto Serif TC titles, Cinzel for latin marks
+   LAYOUT: sticky nav, full-bleed bands, tabbed panels for regions/classes, accordions for FAQ */
+:root{color-scheme:dark;--bg:#0a1020;--bg2:#0f1830;--panel:#121c35;--ink:#ece5d3;--mute:#a7b1c8;--gold:#e9c46a;--gold2:#b8954b;--ice:#8fd3ff;--rose:#e6a0c4;--line:rgba(233,196,106,.32);--line2:rgba(143,211,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--ice)}
+h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);color:#f6eedb}
+h3{font-size:20px;color:#f6eedb}
+p{margin:0 0 .8em}
+.latin{font-family:Cinzel,serif;letter-spacing:.18em;color:var(--gold);font-size:13px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px);position:relative}
+.band.alt{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:28px}
+.head p{max-width:560px;color:var(--mute);margin:0}
+.frame{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,rgba(26,38,70,.92),rgba(12,19,38,.96));border-radius:6px}
+.frame::before,.frame::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--gold);pointer-events:none}
+.frame::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.frame::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border:1px solid var(--line);border-radius:20px;color:var(--gold);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags span{font-size:13px;padding:2px 10px;border-radius:20px;background:rgba(143,211,255,.08);border:1px solid var(--line2);color:#cfe6f7}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(8,13,26,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:0 max(3vw,12px);height:56px}
+nav .logo{font-family:"Noto Serif TC",serif;font-weight:900;color:#f6eedb;text-decoration:none;white-space:nowrap;font-size:18px}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:4px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--gold);background:rgba(233,196,106,.08)}
+/* hero */
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:drift 30s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,32,.15) 0%,rgba(10,16,32,.1) 35%,rgba(10,16,32,.85) 78%,var(--bg) 100%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(56px,11vw,120px);color:#fff6df;letter-spacing:.08em;text-shadow:0 0 30px rgba(233,196,106,.55),0 0 60px rgba(143,211,255,.35),0 4px 10px rgba(0,0,0,.8)}
+.hero .en{font-family:Cinzel,serif;font-size:clamp(15px,2.2vw,22px);letter-spacing:.45em;color:var(--gold);margin:6px 0 18px;text-shadow:0 2px 6px #000}
+.hero .slogan{font-family:"Noto Serif TC",serif;font-size:clamp(19px,2.6vw,26px);color:#fff;text-shadow:0 2px 8px #000;margin-bottom:22px}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.status span{background:rgba(8,13,26,.75);border:1px solid var(--line);padding:4px 12px;border-radius:4px;font-size:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 8px #7fe0a8;margin-right:6px;vertical-align:middle;animation:pulse 2s infinite}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--gold);color:#1b1407;background:linear-gradient(180deg,#f4d98d,#c9a75a);font-weight:700;text-decoration:none;border-radius:3px;font-size:15px}
+.btn.ghost{background:rgba(8,13,26,.6);color:var(--gold)}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12) translateY(-1.5%)}}
+@keyframes pulse{50%{opacity:.35}}
+/* news */
+.news{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.news ul{list-style:none;margin:0;padding:6px 20px}
+.news li{display:grid;grid-template-columns:52px 64px minmax(0,1fr);gap:10px;align-items:baseline;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.news li:last-child{border:0}
+.news time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.news .k{font-size:13px;text-align:center;border-radius:3px;padding:1px 0}
+.k.ev{background:#5a2a49;color:#f3c3dc}.k.up{background:#1d3e63;color:#bfe3ff}.k.sy{background:#3f3a1f;color:#f1dc9b}.k.mt{background:#2c3342;color:#c5ccda}
+.newsart{overflow:hidden;display:flex;flex-direction:column}
+.newsart img{aspect-ratio:16/9;object-fit:cover}
+.newsart div{padding:16px 18px}
+/* world */
+.world{position:relative;overflow:hidden;min-height:600px;display:flex;align-items:center;padding:clamp(28px,4vw,56px)}
+.world>img{position:absolute;top:0;right:0;width:68%;height:100%;object-fit:cover;object-position:center}
+.world{background:#0b1222}.world::after{content:"";position:absolute;inset:0;width:auto;height:auto;border:0;background:radial-gradient(ellipse 75% 85% at 72% 45%,transparent 45%,rgba(5,8,18,.75) 100%),linear-gradient(90deg,#0b1222 0%,#0b1222 36%,rgba(11,18,34,.9) 46%,rgba(11,18,34,.55) 58%,rgba(11,18,34,.15) 72%,transparent 85%),linear-gradient(0deg,rgba(11,18,34,.7) 0%,transparent 30%)}
+.world .wtxt{position:relative;z-index:1;max-width:min(520px,44%);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.world .lead{font-family:"Noto Serif TC",serif;font-size:24px;color:#fff3d0;line-height:1.6}
+.factions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:40px}
+.fac{padding:18px}
+.fac b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;color:#f6eedb}
+.fac small{color:var(--gold);font-size:13px}
+.fac p{color:var(--mute);font-size:15px;margin:8px 0 0}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+.mapbox{padding:10px;aspect-ratio:8/5.6}
+.mapbox svg{width:100%;height:100%;display:block}
+.pin{cursor:pointer}
+.pin circle.r{fill:#0a1020;stroke:var(--gold);stroke-width:2}
+.pin text{font-family:"Noto Serif TC",serif;font-size:17px;font-weight:900;fill:#f6eedb;paint-order:stroke;stroke:#0a1020;stroke-width:5px}
+.pin.on circle.r{fill:var(--gold)}
+.pin.on text{fill:var(--gold)}
+.pin:focus{outline:none}.pin:focus-visible circle.r{stroke:var(--ice);stroke-width:4}
+.halo{fill:none;stroke:var(--ice);stroke-width:1.5;opacity:0}
+.pin.on .halo{opacity:.8;animation:ring 2s infinite}
+@keyframes ring{from{r:10;opacity:.9}to{r:26;opacity:0}}
+.region{overflow:hidden}
+.region .pic{aspect-ratio:16/10;background:#0d1426 center/cover}
+.region .pic img{width:100%;height:100%;object-fit:cover}
+.region .body{padding:18px 20px 22px}
+.region .meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;margin:6px 0 12px}
+.regtabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.regtabs button,.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:3px;cursor:pointer}
+.regtabs button[aria-selected=true],.tabs button[aria-selected=true]{background:var(--gold);color:#1b1407;border-color:var(--gold);font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+/* races */
+.races{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.race{padding:20px 18px;text-align:center}
+.crest{width:64px;height:64px;margin:0 auto 10px;display:grid;place-items:center;transform:rotate(45deg);border:1.5px solid var(--gold);background:radial-gradient(circle,rgba(233,196,106,.25),transparent 70%)}
+.crest span{transform:rotate(-45deg);font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;color:#fff3d0}
+.race b{font-family:"Noto Serif TC",serif;font-size:19px;color:#f6eedb}
+.race small{display:block;color:var(--gold);font-family:Cinzel,serif;letter-spacing:.1em;font-size:13px}
+.race p{color:var(--mute);font-size:15px;margin:8px 0 0}
+.note{color:var(--mute);font-size:15px;margin-top:18px}
+/* classes */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.roleintro{color:var(--mute);margin-bottom:18px}
+.rolebanner{overflow:hidden;margin-bottom:16px;aspect-ratio:1216/576}
+.rolebanner img{width:100%;height:100%;object-fit:cover;animation:fadein .6s}
+@keyframes fadein{from{opacity:0}}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cls{padding:20px}
+.cls .top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.cls .rk{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;font-size:20px;color:#1b1407;background:linear-gradient(160deg,#f4d98d,#b8954b)}
+.cls .top small{display:block;color:var(--mute);font-size:14px}
+.cls ul{list-style:none;padding:0;margin:10px 0}
+.cls li{padding:6px 0;border-top:1px dashed rgba(255,255,255,.1);font-size:15px}
+.cls li b{color:var(--ice);font-weight:500;margin-right:6px}
+.weak{font-size:14px;color:#f0b5a0;margin:0}
+.weak::before{content:"弱點　";color:var(--mute)}
+/* life */
+.lifegroup{margin-bottom:34px}
+.lifegroup>h3{margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.lifegroup>h3 small{font-family:"Noto Sans TC";font-weight:400;font-size:14px;color:var(--mute)}
+.lifes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.life{padding:0;overflow:hidden}
+.life summary{list-style:none;cursor:pointer;padding:16px 18px;min-height:44px}
+.life summary::-webkit-details-marker{display:none}
+.life summary b{font-family:"Noto Serif TC",serif;font-size:18px;color:#f6eedb}
+.life summary i{float:right;font-style:normal;color:var(--gold);font-family:Cinzel,serif;font-size:12px;letter-spacing:.1em;margin-top:5px}
+.life summary p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.life summary::after{content:"＋ 技能一覽";display:block;font-size:13px;color:var(--gold);margin-top:8px}
+.life[open] summary::after{content:"－ 收合"}
+.life .sk{padding:0 18px 16px;font-size:14px}
+.life .sk div{padding:4px 0;border-top:1px dashed rgba(255,255,255,.1)}
+.life .sk b{color:var(--ice);font-weight:500;margin-right:6px}
+.lifeband{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(233,170,90,.18),transparent 60%),linear-gradient(180deg,#1d1610,#140f0b)}
+.lifeband::before{content:"";position:absolute;inset:0 0 auto 0;height:min(1000px,100%);background:url(img/cottage.webp) center 35%/cover;opacity:.75;z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 100%)}
+.lifeband{padding-top:clamp(200px,28vw,340px)}
+.lifeband .head{text-shadow:0 2px 8px #000}
+.lifeband::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,22,16,0) 0%,rgba(29,22,16,.55) 22%,rgba(20,15,11,.85) 45%,transparent 100%)}
+.lifeband .frame{background:linear-gradient(160deg,rgba(62,45,30,.88),rgba(32,24,17,.92));border-color:rgba(233,180,110,.38)}
+.lifeband .head p,.lifeband .note,.lifeband .life summary p{color:#cdbba3}
+.lifeband .latin,.lifeband .life summary i,.lifeband .life summary::after{color:#f0b46a}
+.lifeband .life .sk b{color:#b6dd8f}
+.lifeband .lifegroup>h3 small{color:#b8a58c}
+/* systems */
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.feat{padding:22px}
+.feat svg{width:44px;height:44px;margin-bottom:10px}
+.feat p{color:var(--mute);font-size:15px}
+.flow{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+#systems{background:radial-gradient(ellipse at 20% 0%,rgba(143,211,255,.1),transparent 55%),radial-gradient(ellipse at 85% 100%,rgba(233,196,106,.1),transparent 50%),var(--bg);overflow:hidden;isolation:isolate}
+#systems::before,#systems::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat}
+#systems::before{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 33% 72%,#cfe6f7,transparent),radial-gradient(1.5px 1.5px at 58% 30%,#fff3d0,transparent),radial-gradient(1px 1px at 81% 64%,#fff,transparent),radial-gradient(1px 1px at 92% 12%,#cfe6f7,transparent),radial-gradient(1.5px 1.5px at 6% 88%,#fff3d0,transparent);background-size:420px 420px;animation:twinkle 4s ease-in-out infinite alternate}
+#systems::after{background-image:radial-gradient(1px 1px at 22% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 67% 85%,#cfe6f7,transparent),radial-gradient(1px 1px at 47% 8%,#fff,transparent),radial-gradient(1px 1px at 75% 46%,#fff3d0,transparent);background-size:300px 300px;animation:twinkle 5.5s ease-in-out 1s infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.25}to{opacity:.9}}
+.constel{position:absolute;right:max(3vw,10px);top:40px;width:min(420px,50vw);opacity:.35;z-index:-1;pointer-events:none}
+.feat{overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.14) 50%,transparent 65%);transform:translateX(-100%);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+.feat:nth-child(2)::after{animation-delay:1.1s}.feat:nth-child(3)::after{animation-delay:2.2s}.feat:nth-child(4)::after{animation-delay:3.3s}.feat:nth-child(5)::after{animation-delay:4.4s}.feat:nth-child(6)::after{animation-delay:5.5s}
+@keyframes sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.feat:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 30px rgba(233,196,106,.18),0 0 0 1px rgba(233,196,106,.25)}
+.ico{position:relative;width:68px;height:68px;display:grid;place-items:center;margin-bottom:14px}
+.ico::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(233,196,106,.9),transparent 30%,transparent 50%,rgba(143,211,255,.8),transparent 80%);-webkit-mask:radial-gradient(circle,transparent 31px,#000 32px);mask:radial-gradient(circle,transparent 31px,#000 32px);animation:spin 9s linear infinite}
+.ico::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(233,196,106,.22),transparent 70%);border:1px solid rgba(233,196,106,.35)}
+.ico svg{position:relative;z-index:1;width:36px!important;height:36px!important;margin:0!important;filter:drop-shadow(0 0 6px rgba(233,196,106,.6))}
+.feat h3{position:relative}
+.vowimg{position:relative;min-height:340px;overflow:hidden}
+.vowimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vowimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(14,22,42,.95)),linear-gradient(0deg,rgba(10,16,32,.7),transparent 35%)}
+.vowimg span{position:absolute;left:18px;bottom:14px;z-index:2;font-family:"Noto Serif TC",serif;color:#fff3d0;font-size:15px;text-shadow:0 2px 6px #000}
+.vowimg i{position:absolute;z-index:2;width:14px;height:14px;background:radial-gradient(circle,#fff 0 2px,rgba(143,211,255,.7) 3px,transparent 7px);animation:spark 4s ease-in-out infinite}
+.vowimg i::before,.vowimg i::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+.vowimg i::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.4) translateY(0)}50%{opacity:1;transform:scale(1) translateY(-10px)}}
+.vowtxt{padding:26px 26px 24px}
+.steps{list-style:none;margin:16px 0 14px;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--gold),var(--ice))}
+.steps li{position:relative;padding:5px 0 5px 32px;font-size:15px;color:var(--mute)}
+.steps li::before{content:"✦";position:absolute;left:0;top:5px;width:19px;text-align:center;color:var(--gold);background:#111b33;text-shadow:0 0 8px rgba(233,196,106,.8)}
+.steps li b{color:#f6eedb;font-family:"Noto Serif TC",serif;margin-right:10px}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.milestones span{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;color:var(--mute)}
+.milestones em{font-style:normal;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;font-family:Cinzel,serif;font-weight:700;color:var(--gold);border:1.5px solid var(--gold);background:radial-gradient(circle,rgba(233,196,106,.2),transparent 70%);box-shadow:0 0 14px rgba(233,196,106,.3)}
+/* update */
+.ver{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.ver .art{overflow:hidden}
+.ver .art img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.ver .art div{padding:20px}
+.diff{display:flex;gap:8px;margin:12px 0}
+.diff span{flex:1;text-align:center;padding:8px 4px;border-radius:3px;font-size:14px;font-weight:700}
+.diff span:nth-child(1){background:#1d3e63;color:#bfe3ff}.diff span:nth-child(2){background:#4b3a16;color:#f4d98d}.diff span:nth-child(3){background:#5b1f2c;color:#ffc3cd}
+.event{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px;overflow:hidden}
+.event>img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.event>div{padding:24px}
+.event ul{padding-left:1.1em;margin:8px 0 14px;color:var(--mute);font-size:15px}
+.event li b{color:#f6eedb;font-weight:500}
+.ost{display:flex;gap:16px;align-items:center;padding:14px;border:1px solid rgba(233,230,223,.3);border-radius:4px;background:rgba(8,13,26,.5)}
+.vinyl{flex:none;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#e9c46a 0 9px,#0a1020 10px 12px,#1c1c26 13px),repeating-radial-gradient(circle,#15151c 0 2px,#23232d 2px 4px);box-shadow:0 0 0 2px #e9e6df;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.fests div{padding:14px;border-radius:4px;border:1px solid var(--line2);font-size:14px;color:var(--mute)}
+.fests b{display:block;font-family:"Noto Serif TC",serif;color:#f6eedb;font-size:17px}
+/* fame */
+.fame{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+th{color:var(--gold);font-weight:500;font-size:14px}
+td.v{font-family:Cinzel,serif;color:var(--gold);white-space:nowrap}
+.live{color:#ffc3cd}
+.players{display:grid;gap:14px}
+.player{display:flex;gap:16px;align-items:center;padding:18px}
+.rank{flex:none;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;font-family:Cinzel,serif;font-weight:700;font-size:22px;color:#1b1407;background:linear-gradient(160deg,#fff0bd,#c9a75a);box-shadow:0 0 18px rgba(233,196,106,.45)}
+.top1{padding:0;align-items:stretch;overflow:hidden;border-color:var(--gold);box-shadow:0 0 24px rgba(233,196,106,.2)}
+.top1>div:last-child{padding:18px 18px 18px 0;align-self:center}
+.por{position:relative;flex:none;width:150px;aspect-ratio:3/4}
+.por img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.por::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(18,28,53,.9))}
+.por .rank{position:absolute;left:8px;bottom:8px;z-index:1;width:46px;height:46px;font-size:20px}
+.top1 b{font-size:24px}
+.rank.s{background:linear-gradient(160deg,#dfe7f3,#7d8aa3);box-shadow:none}
+.player b{font-family:"Noto Serif TC",serif;font-size:20px;color:#f6eedb}
+.player small{display:block;color:var(--mute);font-size:14px}
+.player em{display:block;font-style:normal;color:var(--gold);font-size:14px}
+/* faq */
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{padding:0 20px}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;color:#f6eedb;list-style:none;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:Cinzel,serif;color:var(--gold);margin-right:12px}
+.faq details p{color:var(--mute);padding-bottom:6px}
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px;background:#070b17}
+footer b{font-family:"Noto Serif TC",serif;color:#f6eedb;font-size:18px;display:block}
+@media(max-width:860px){.news,.world,.mapgrid,.ver,.fame,.event,.flow{grid-template-columns:minmax(0,1fr)}.vowimg::after{background:linear-gradient(0deg,rgba(14,22,42,.9),transparent 40%)}.fests{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.world{display:block;padding:0;min-height:0}.world>img{position:relative;height:auto;aspect-ratio:4/3}.world>img{width:100%}.world::after{bottom:auto;width:100%;height:auto;aspect-ratio:4/3;background:radial-gradient(ellipse 90% 80% at 50% 35%,transparent 40%,rgba(5,8,18,.7) 100%),linear-gradient(0deg,#0b1222 0%,rgba(11,18,34,.85) 25%,rgba(11,18,34,.3) 50%,transparent 70%)}.world .wtxt{margin-top:-90px;padding:0 20px 24px;max-width:none}.world .lead{font-size:20px}}
+@media(max-width:600px){nav .logo{display:none}.news li{grid-template-columns:46px 56px minmax(0,1fr)}.ost{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><a class="logo" href="#top">星界餘燼</a><div class="links">
+<a href="#news">最新消息</a><a href="#world">世界觀</a><a href="#map">大陸地圖</a><a href="#races">種族</a><a href="#classes">戰鬥職業</a><a href="#life">生活職業</a><a href="#systems">系統特色</a><a href="#update">版本情報</a><a href="#fame">名人堂</a><a href="#faq">新手指南</a></div></div></nav>
+
+<header class="hero" id="top">
+<img src="img/kv.webp" alt="4.0 星墜之心 主視覺：沉沒天穹中央的星核">
+<div class="in">
+<div class="latin" style="display:inline-block;background:rgba(8,13,26,.75);padding:3px 10px;margin-bottom:10px">HOLOGRAPHIC MMORPG · 4TH ANNIVERSARY</div>
+<h1>星界餘燼</h1>
+<div class="en">ASTRAL REMNANTS</div>
+<div class="slogan">在星輝之下，活出第二人生</div>
+<div class="status"><span><i class="dot"></i>伺服器「星環」運行中</span><span>4.0「星墜之心」好評上線中</span><span>冬季節慶「星歸節」12.18 開跑</span></div>
+<div class="btns"><a class="btn" href="https://caveduck.io/zh-hant/share/characters/ef94bff0-7d23-4731-a069-3356cd56204c">▶ 登入遊戲</a><a class="btn ghost" href="#update">4.0 版本情報</a><a class="btn ghost" href="#faq">新手指南</a></div>
+</div>
+</header>
+
+<section class="band" id="news"><div class="wrap">
+<div class="head"><div><div class="latin">NEWS</div><h2>最新消息</h2></div></div>
+<div class="news">
+<div class="frame"><ul id="newslist"></ul></div>
+<a class="frame newsart" href="#update" style="text-decoration:none;color:inherit">
+<img src="img/frostlamp.webp" alt="霜燈雪原，雪地上滿是星燈" loading="lazy">
+<div><span class="tag">活動預告</span><h3 style="margin-top:10px">星歸節・霜燈雪原</h3><p style="color:var(--mute);margin:8px 0 0">永霜山腳的雪原將點亮星燈。和重要的人一起點燈、交換禮物，在星歸夜看全伺服器的星燈升空。</p></div>
+</a>
+</div>
+</div></section>
+
+<section class="band alt" id="world"><div class="wrap">
+<div class="world frame">
+<img src="img/starfall.webp" alt="千年前的星墜：浮空都市在星核崩解中墜落" loading="lazy">
+<div class="wtxt">
+<div class="latin">WORLD · AETHERLAND</div>
+<h2 style="margin:6px 0 18px">星墜之後的艾瑟蘭</h2>
+<p class="lead">一千年前，天上的星核崩解了。</p>
+<p>古代魔法文明以「星核」為能源，維持浮空都市、遠距傳送、魔法器械與人工生命。那場被稱為「星墜」的災難讓星核大量崩解，碎片散落大陸：有些城市沉入地底，有些陸地升上天空，曾經的文明中心成了禁區。</p>
+<p>千年後，各種族在遺骸上建立新的國家。你是能與星核碎片共鳴的「星行者」。這個世界不要求你拯救它，你可以冒險、經商、定居，也可以只是旅行。</p>
+<p style="color:var(--mute)">長期主線圍繞星墜的真相，以及各方勢力如何處理重新活化的星核。</p>
+</div>
+</div>
+<div class="factions" id="factions"></div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+<div class="head"><div><div class="latin">ATLAS</div><h2>大陸地圖</h2></div><p>點選地圖上的地點查看介紹。低等級玩家也能沿安全路線造訪高等級地區。</p></div>
+<div class="mapgrid">
+<div class="frame mapbox"><svg viewBox="0 0 800 560" role="img" aria-label="艾瑟蘭大陸地圖" id="mapsvg">
+<defs>
+<radialGradient id="sea" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#16294a"/><stop offset="1" stop-color="#0a1222"/></radialGradient>
+<linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3b4e"/><stop offset=".55" stop-color="#2a3a33"/><stop offset="1" stop-color="#5a3a2a"/></linearGradient>
+<radialGradient id="crater" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d07cff"/><stop offset=".35" stop-color="#6b2fa3"/><stop offset="1" stop-color="#1a1030" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(143,211,255,.06)"/></pattern>
+</defs>
+<rect width="800" height="560" fill="url(#sea)"/><rect width="800" height="560" fill="url(#grid)"/>
+<path d="M120 170C150 100 250 70 340 62C430 55 520 70 560 120C600 165 590 210 640 240C700 275 700 340 660 380C620 420 560 410 520 455C470 505 380 512 300 490C220 470 150 470 110 420C70 370 95 320 85 270C78 225 100 205 120 170Z" fill="url(#land)" stroke="#c9a75a" stroke-width="2"/>
+<path d="M120 170C150 100 250 70 340 62C430 55 520 70 560 120" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/>
+<g fill="#dfe7f3" opacity=".85"><path d="M300 120l22-36 22 36z"/><path d="M335 125l28-46 28 46z"/><path d="M380 118l20-32 20 32z"/><path d="M415 128l24-40 24 40z"/><path d="M455 122l18-28 18 28z"/></g>
+<g fill="#2f6b47"><circle cx="160" cy="240" r="16"/><circle cx="185" cy="225" r="14"/><circle cx="200" cy="255" r="17"/><circle cx="170" cy="275" r="13"/><circle cx="225" cy="235" r="12"/><circle cx="215" cy="285" r="11"/></g>
+<ellipse cx="238" cy="300" rx="20" ry="10" fill="#4f8fc4" opacity=".8"/>
+<g fill="none" stroke="#e08a4a" stroke-width="3" opacity=".8"><path d="M320 440q20-14 40 0t40 0"/><path d="M360 465q20-14 40 0t40 0"/><path d="M420 430q20-14 40 0"/></g>
+<circle cx="170" cy="395" r="58" fill="url(#crater)"/>
+<g stroke="#d07cff" stroke-width="1.5" opacity=".7"><path d="M150 330l14 34"/><path d="M196 320l-8 40"/><path d="M122 350l26 24"/></g>
+<g fill="#3c5b52" stroke="#8fd3ff" stroke-width="1.2"><ellipse cx="640" cy="95" rx="40" ry="12"/><ellipse cx="700" cy="140" rx="26" ry="8"/><ellipse cx="590" cy="60" rx="20" ry="6"/></g>
+<g stroke="rgba(143,211,255,.5)" stroke-dasharray="2 4"><path d="M640 107v20"/><path d="M700 148v16"/></g>
+<g fill="#e7b07a" opacity=".9"><rect x="640" y="312" width="8" height="8"/><rect x="652" y="320" width="8" height="8"/><rect x="644" y="326" width="6" height="6"/></g>
+<path d="M680 360l18-8 4 6z" fill="#d9c8a3"/>
+<g stroke="rgba(233,196,106,.4)" stroke-dasharray="6 6" fill="none" stroke-width="2"><path d="M400 265L210 255"/><path d="M400 265L400 130"/><path d="M400 265L645 320"/><path d="M400 265L385 440"/><path d="M400 265L195 385"/><path d="M400 265L640 110"/></g>
+<rect x="392" y="230" width="16" height="36" fill="#f6eedb"/><path d="M388 232l12-18 12 18z" fill="#e9c46a"/>
+<g id="pins"></g>
+<g font-family="Cinzel,serif" font-size="13" fill="rgba(143,211,255,.6)" letter-spacing="3"><text x="40" y="40">AETHERLAND</text><text x="690" y="520">N ↑</text></g>
+</svg></div>
+<div>
+<article class="frame region" id="regionpanel" aria-live="polite"></article>
+<div class="regtabs" id="regtabs" role="tablist" aria-label="地區"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="races"><div class="wrap">
+<div class="head"><div><div class="latin">RACES</div><h2>種族</h2></div><p>種族主要影響外觀、初始故事、少量被動特性與部分 NPC 的反應，不決定強弱，也不限制職業與性別。</p></div>
+<div class="races" id="racelist"></div>
+<p class="note">外貌、體型與聲線都能自由調整，也可以重現現實樣貌。玩家可隱藏自己的現實資料與登入狀態。</p>
+</div></section>
+
+<section class="band" id="classes"><div class="wrap">
+<div class="head"><div><div class="latin">CLASSES</div><h2>戰鬥職業</h2></div><p>五大定位、十五種職業。可自由轉職、培養多個職業，戰鬥中不可切換。等級上限 Lv.100，滿級後的差距來自裝備、技術與團隊配合。</p></div>
+<div class="tabs" id="roletabs" role="tablist" aria-label="職業定位"></div>
+<div class="frame rolebanner"><img id="roleimg" alt=""></div>
+<p class="roleintro" id="roleintro"></p>
+<div class="classes" id="classlist"></div>
+<p class="note">全息戰鬥由動作、意念與技能系統共同完成，系統會輔助超出人體能力的動作，現實體能不換算成遊戲屬性。</p>
+</div></section>
+
+<section class="band lifeband" id="life"><div class="wrap">
+<div class="head"><div><div class="latin">LIFE SKILLS</div><h2>生活職業</h2></div><p>十七種生活職業，不受種族與戰鬥職業限制，可以自由兼修。你可以完全不碰副本，只靠生活職業、交易與經營住宅在艾瑟蘭過日子。</p></div>
+<div id="lifelist"></div>
+<p class="note">全息操作有五感與系統輔助，不需要現實中的專業技術。生活委託每日刷新，自由接取，沒有每日完成的義務。</p>
+</div></section>
+
+<section class="band" id="systems"><svg class="constel" viewBox="0 0 400 220" aria-hidden="true"><g stroke="#8fd3ff" stroke-width="1" fill="none" opacity=".7"><path d="M20 160L90 120L150 140L210 70L290 90L360 30"/><path d="M210 70L240 170L330 190"/></g><g fill="#fff3d0"><circle cx="20" cy="160" r="2.5"/><circle cx="90" cy="120" r="3"/><circle cx="150" cy="140" r="2"/><circle cx="210" cy="70" r="4"/><circle cx="290" cy="90" r="2.5"/><circle cx="360" cy="30" r="3.5"/><circle cx="240" cy="170" r="2"/><circle cx="330" cy="190" r="3"/></g></svg><div class="wrap">
+<div class="head"><div><div class="latin">FEATURES</div><h2>系統特色</h2></div></div>
+<div class="sys" id="syslist"></div>
+<div class="frame flow">
+<div class="vowimg"><img src="img/chapel.webp" alt="星祈禮拜堂內部，祭壇上的星核燈與星圖彩繪玻璃" loading="lazy"><i style="left:48%;top:62%"></i><i style="left:30%;top:30%;animation-delay:.8s"></i><i style="left:70%;top:24%;animation-delay:1.6s"></i><i style="left:58%;top:45%;animation-delay:2.4s"></i><i style="left:40%;top:52%;animation-delay:3.1s"></i><span>有星核燈的地方，就能舉行星誓儀式</span></div>
+<div class="vowtxt">
+<div class="latin">ETERNAL VOW</div><h3 style="margin:6px 0 4px;font-size:26px">星誓：在艾瑟蘭結婚</h3>
+<p style="color:var(--mute);font-size:15px;margin:0">和重要的人在星核燈前交換戒指，從此共享一個家。</p>
+<ol class="steps">
+<li><b>申請</b>到白塔王都的星誓廳提出申請</li>
+<li><b>預約</b>選好婚禮場地、時間與風格</li>
+<li><b>喜帖</b>發電子喜帖邀請賓客</li>
+<li><b>儀式</b>在星核燈前交換戒指，由系統確認伴侶關係</li>
+<li><b>婚宴</b>拍照、祝福、收禮、自由活動</li>
+<li><b>新居</b>開啟共同住宅與家具管理權限</li>
+</ol>
+<p style="color:var(--mute);font-size:14px;margin:0">星誓戒指可自訂外觀，看得到伴侶是否在線、在哪個地區。星誓傳送能移動到伴侶身邊；伴侶技能「誓約守護」可替對方承受部分傷害。解除星誓不需對方同意，會有財產分配與隱私保護。星誓不具現實法律效力。</p>
+<div class="milestones"><span><em>7</em>雙人坐騎外觀</span><span><em>30</em>伴侶共鳴技能</span><span><em>100</em>紀念家具</span><span><em>1Y</em>專屬稱號</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="update"><div class="wrap">
+<div class="head"><div><div class="latin">VERSION 4.0</div><h2>星墜之心</h2></div><p>四週年大型改版。無燼教團在星墜禁區有了動作，天穹研究院向所有星行者發出調查委託。</p></div>
+<div class="ver">
+<div class="frame art"><img src="img/gate.webp" alt="星墜禁區深處，懸在古門上方的星核"><div>
+<span class="tag">新團本</span><h3 style="margin-top:10px">沉沒天穹</h3>
+<p style="color:var(--mute);margin:8px 0 0">位於星墜禁區的 8 人高難度團本，分成數個區域，每一區都有不同機制。每週重置進度。</p>
+<div class="diff"><span>普通</span><span>困難</span><span>極限</span></div>
+<p style="font-size:15px;margin:0">極限難度的世界首通目前<b style="color:#ffc3cd">尚無人拿下</b>。</p>
+</div></div>
+<div class="frame" style="padding:22px">
+<span class="tag">主線</span><h3 style="margin:10px 0 8px">禁區異變</h3>
+<p style="color:var(--mute);font-size:15px">委託人是天穹研究院的學者維洛恩。禁區入口的無名守門人負責高難副本的入場與隱藏任務，從不說自己的來歷。</p>
+<p style="color:var(--mute);font-size:15px">五大勢力對重新活化的星核各有盤算。你接哪一方的委託，會影響地區聲望，但不會因為一次選擇就永久失去其他玩法。</p>
+<p style="font-size:15px;margin:0">星歸夜當晚，4.0 主線將再推進一章。</p>
+</div>
+</div>
+<div class="frame event">
+<img src="img/frostlamp.webp" alt="星歸節的霜燈雪原與溫泉旅館" loading="lazy">
+<div>
+<div class="latin">WINTER FESTIVAL</div><h3 style="margin:6px 0 4px">星歸節 12.18 – 12.31</h3>
+<p style="color:var(--mute);font-size:15px">傳說星墜後的第一個冬夜，倖存者看見星核碎片像流星一樣升回天空。從此，人們會和重要的人一起點燈、交換禮物。</p>
+<ul>
+<li><b>霜燈雪原</b>：永霜山腳的限時地圖。溫泉旅館開放包場，有雪橇競速、冰雕大賽和自由參加的雪仗。</li>
+<li><b>霜燼巨像</b>：每天固定時段出現的世界 BOSS，需要全伺服器合作。</li>
+<li><b>雪夜星途</b>：只有星誓伴侶能進的雙人秘境，終點是一片能俯瞰星空的雪原。</li>
+<li><b>星歸禮盒</b>：寄給好友與伴侶，要到星歸夜才能拆開。</li>
+<li><b>限定獎勵</b>：雙人星斗篷、年度紀念家具「星歸暖爐」、限時材料星霜晶。</li>
+</ul>
+<div class="ost"><div class="vinyl" aria-hidden="true"></div><div><div class="latin" style="font-size:12px">OFFICIAL OST</div><b style="font-family:'Noto Serif TC',serif;font-size:18px">星の彼方へ</b><div style="color:var(--mute);font-size:14px">星歸節紀念唱片</div><a href="https://suno.com/s/dzLu7AabL0RpfN3m" style="display:inline-block;margin-top:6px">▶ 播放主題曲</a></div></div>
+</div>
+</div>
+<div class="fests" id="fests"></div>
+</div></section>
+
+<section class="band" id="fame"><div class="wrap">
+<div class="head"><div><div class="latin">HALL OF FAME</div><h2>名人堂</h2></div><p>伺服器「星環」的歷屆最終團本首通紀錄。</p></div>
+<div class="fame">
+<div class="frame" style="padding:8px 10px"><table>
+<thead><tr><th>版本</th><th>首通公會</th><th>指揮</th></tr></thead>
+<tbody>
+<tr><td class="v">4.0</td><td class="live">沉沒天穹・極限｜挑戰中</td><td>暮鐘／王冠爭奪中</td></tr>
+<tr><td class="v">3.0</td><td>暮鐘<div style="font-size:13px;color:var(--mute)">世界首通・限定坐騎「黑曜飛龍」，全伺服器 8 隻</div></td><td>Yan</td></tr>
+<tr><td class="v">2.0</td><td>王冠</td><td>凱恩</td></tr>
+<tr><td class="v">1.0</td><td>暮鐘</td><td>Yan</td></tr>
+</tbody></table></div>
+<div class="players">
+<div class="frame player top1"><div class="por"><img src="img/yan.webp" alt="Yan，龍裔深淵騎士" loading="lazy"><div class="rank">1</div></div><div><em>坦克排行 No.1・稱號「深淵之壁」</em><b>Yan</b><small>龍裔・深淵騎士 Lv.100｜暮鐘 攻略指揮</small><small style="margin-top:6px">1.0、3.0 最終團本首通指揮。專屬武器「暮誓」為本人鍛造，坐騎黑曜飛龍「墨」。</small></div></div>
+<div class="frame player"><div class="rank s">K</div><div><em>王冠 攻略指揮</em><b>凱恩</b><small>魔裔・劍舞者 Lv.100｜遊戲實況主</small></div></div>
+<div class="frame player"><div class="rank s">G</div><div><em>公會</em><b>暮鐘 vs 王冠</b><small>綜合公會暮鐘約 120 人；王冠是重視排名的競技型公會。兩邊的首通紀錄咬得很緊。</small></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap">
+<div class="head"><div><div class="latin">GUIDE · FAQ</div><h2>新手指南</h2></div></div>
+<div class="faq" id="faqlist"></div>
+</div></section>
+
+<footer>
+<b>星界餘燼 ASTRAL REMNANTS</b>
+© 燈爐互動 Lumen Forge　｜　伺服器：星環<br>
+<a class="btn" href="https://caveduck.io/zh-hant/share/characters/ef94bff0-7d23-4731-a069-3356cd56204c" style="margin:16px 0">▶ 登入《星界餘燼》</a><br><span style="font-size:13px">本頁是 RP 角色卡《我的遊戲老公住樓上》的世界觀設定頁。遊戲、營運公司與伺服器皆為虛構。</span>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const news=[
+["12.04","ev","活動","冬季節慶「星歸節」12.18 開跑，霜燈雪原限時開放"],
+["12.02","up","版本","沉沒天穹「極限」難度開放，世界首通競賽開始"],
+["11.28","sy","系統","睡眠同步模式與健康提醒說明更新"],
+["11.21","mt","維護","每週例行維護完成，團本進度已重置"],
+["11.14","up","版本","四週年大型改版 4.0「星墜之心」正式上線"],
+["11.14","ev","活動","《星界餘燼》開服四週年，感謝每一位星行者"]];
+$('#newslist').innerHTML=news.map(n=>`<li><time>${n[0]}</time><span class="k ${n[1]}">${n[2]}</span><span>${n[3]}</span></li>`).join('');
+
+const facs=[
+["白塔聯盟","白塔王都","維持秩序，管制危險的星核。"],
+["翡翠議會","翡翠之森","保護自然，反對過度開採魔力。"],
+["赤砂商會","赤砂荒原・潮汐港灣","主張星核開放交易與商業利用。"],
+["天穹研究院","天穹群島","研究古代文明，想復原失傳的科技。"],
+["無燼教團","星墜禁區","相信星墜是文明重生的必要過程。"]];
+$('#factions').innerHTML=facs.map(f=>`<div class="frame fac"><small>${f[1]}</small><b>${f[0]}</b><p>${f[2]}</p></div>`).join('');
+
+const regions=[
+{id:"spire",n:"白塔王都",en:"White Spire",fac:"白塔聯盟",x:400,y:265,img:"spire",
+d:"大陸中央的政治與商業中心，也是玩家最主要的集散地。星環廣場是主傳送陣和擺攤區，金秤會館是三層樓的拍賣行，星誓廳負責婚姻登記與住宅管理。逛累了就去銅燈巷吃烤串和熱星糖，晚上上白塔觀景台，看得到整座王都和遠方的天穹群島。",
+npc:"奧德里克（冒險者協會會長）、露米（住宅管理員）、老葛（銅燈巷攤販）",t:["交易","委託","星誓登記","小吃街","夜景"]},
+{id:"emerald",n:"翡翠之森",en:"Emerald Wilds",fac:"翡翠議會",x:200,y:255,img:"emerald",
+d:"精靈與森林獸族的聚居地，盛產藥草、木材和奇幻生物，林間藏著許多洞穴。森林邊緣是湖畔住宅區月棲湖，夜裡湖面會浮起星光藻。",
+npc:"莉榭（翡翠議會祭司，對過度採集的人會直接表達不滿）",t:["採集","狩獵","寵物捕捉","雙人探索","湖畔住宅"]},
+{id:"everfrost",n:"永霜山脈",en:"Everfrost",fac:"中立地區",x:400,y:125,img:"everfrost",
+d:"終年積雪的北方山脈，盛產礦石和特殊的鍛造材料。山腳有溫泉旅館與雪地村落，深處是冰龍巢穴和高難度副本。星歸節期間，限時地圖霜燈雪原會在山腳展開。",
+npc:"巴爾克（脾氣古怪的老矮人鍛造師，對手藝好的玩家特別客氣）",t:["採礦","鍛造","溫泉","高難副本"]},
+{id:"tide",n:"潮汐港灣",en:"Tidehaven",fac:"赤砂商會分部",x:650,y:322,img:"tidehaven",
+d:"自由貿易港。可以出海航行、海釣、探索海底、護送商船，也有海景住宅。夜裡的酒館常有玩家聚會和音樂演出。",
+npc:"瑟琳（酒館老闆，消息靈通，記得常客點過的酒）",t:["航海","海釣","商船護送","海景住宅","酒館"]},
+{id:"dunes",n:"赤砂荒原",en:"Red Dunes",fac:"赤砂商會",x:390,y:450,img:"dunes",
+d:"沙漠商隊、龍裔部族和古代地下遺跡所在，也是赤砂商會的大本營。沙暴時幾乎看不見路，有些遺跡只在沙暴過後短暫露出入口。",
+npc:"伊薩爾（商隊領袖，說話直接，重視信用）",t:["商隊護送","遺跡考古","沙暴探索","稀有坐騎"]},
+{id:"sky",n:"天穹群島",en:"Skyreach",fac:"天穹研究院",x:640,y:118,img:"skyreach",
+d:"因古代星核殘留而懸浮在天上的群島。可以騎飛行坐騎、搭飛空艇或用傳送裝置前往，適合高空探索、空戰和看風景。",
+npc:"維洛恩（研究院學者，4.0 主線的委託人）",t:["高空探索","空戰","風景旅行","古文明研究"]},
+{id:"fall",n:"星墜禁區",en:"Astral Fall",fac:"無燼教團活動區域",x:172,y:396,img:"astralfall",
+d:"古代文明的核心遺址，魔力環境極不穩定。現階段最高難度的團本和版本主線都集中在這裡。低等級玩家不能進入核心區域。",
+npc:"無名守門人（負責高難副本入場與隱藏任務，來歷不明）",t:["高難團本","4.0 主線","隱藏任務"]}];
+let cur="emerald";
+const pins=$('#pins');
+pins.innerHTML=regions.map(r=>`<g class="pin" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}"><circle class="halo" cx="${r.x}" cy="${r.y}" r="10"/><circle class="r" cx="${r.x}" cy="${r.y}" r="8"/><text x="${r.x}" y="${r.y-16}" text-anchor="middle">${r.n}</text></g>`).join('');
+$('#regtabs').innerHTML=regions.map(r=>`<button role="tab" data-id="${r.id}" id="rt-${r.id}">${r.n}</button>`).join('');
+const spireArt=`<svg viewBox="0 0 400 250" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2c55"/><stop offset="1" stop-color="#c98a5a"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/><g fill="#0d1426"><rect x="0" y="190" width="400" height="60"/><rect x="40" y="160" width="40" height="40"/><rect x="300" y="150" width="50" height="50"/><rect x="100" y="170" width="30" height="30"/><rect x="250" y="168" width="34" height="32"/></g><rect x="185" y="40" width="30" height="160" fill="#f3ead6"/><path d="M178 44l22-36 22 36z" fill="#e9c46a"/><circle cx="200" cy="70" r="6" fill="#8fd3ff"/><circle cx="330" cy="50" r="18" fill="#3c5b52" opacity=".7"/><g fill="#fff" opacity=".7"><circle cx="60" cy="40" r="1.5"/><circle cx="120" cy="25" r="1.2"/><circle cx="280" cy="30" r="1.4"/><circle cx="360" cy="90" r="1.1"/></g></svg>`;
+function show(id){
+cur=id;const r=regions.find(x=>x.id===id);
+$('#regionpanel').innerHTML=`<div class="pic">${r.img?`<img src="img/${r.img}.webp" alt="${r.n}風景">`:spireArt}</div><div class="body"><div class="latin">${r.en.toUpperCase()}</div><h3 style="font-size:26px;margin-top:4px">${r.n}</h3><div class="meta"><span>勢力：${r.fac}</span></div><p style="color:var(--mute);font-size:15px">${r.d}</p><p style="font-size:15px;margin:0"><span style="color:var(--gold)">NPC</span>　${r.npc}</p><div class="tags">${r.t.map(t=>`<span>${t}</span>`).join('')}</div></div>`;
+document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
+document.querySelectorAll('#regtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+}
+pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(g)show(g.dataset.id)});
+pins.addEventListener('keydown',e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();show(g.dataset.id)}});
+$('#regtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)});
+show(cur);
+
+const races=[["人","人族","Human","外貌自由度最高，什麼樣子都能捏。"],["精","精靈族","Elf","尖耳，擅長感知魔力。"],["獸","獸族","Beastkin","可選不同動物的耳、尾、角與獸化特徵。"],["龍","龍裔","Dragonkin","龍角、鱗片與龍尾，體溫比其他種族高。"],["魔","魔裔","Demonkin","特殊的眼睛、角，或身上的魔力紋路。"],["星","星靈族","Starborn","發光紋路、異色瞳，或星核般的特徵。"]];
+$('#racelist').innerHTML=races.map(r=>`<div class="frame race"><div class="crest"><span>${r[0]}</span></div><b>${r[1]}</b><small>${r[2]}</small><p>${r[3]}</p></div>`).join('');
+
+const roles=[
+{k:"T",n:"坦克",img:"cls-t",d:"建立仇恨、承受傷害、引導敵人站位，保護隊友。坦克和補師搭檔在玩家之間很常見。",c:[
+["聖盾騎士","Shield Knight","單手劍、大盾","穩定格擋與團隊防禦。",[["聖盾壁陣","正面格擋並掩護身後隊友"],["守護誓約","替指定隊友分擔傷害"],["輝光挑釁","吸引敵人仇恨"]],"機動性較低"],
+["深淵騎士","Abyss Knight","雙手巨劍等重型武器","吸收傷害轉化為深淵之力反擊，重視承傷與反擊時機。",[["深淵壁壘","團隊減傷"],["深淵反噬","消耗累積的力量反擊"],["黑潮引斬","範圍攻擊並建立仇恨"],["沉淵之握","短暫牽制可控制的敵人"]],"力量還沒累積時反擊較弱"],
+["戰鎧鬥士","Warplate","重型拳甲、臂盾","高機動的近身格擋，擅長截擊與救援。",[["戰鎧截擊","突進攔截攻擊"],["鋼骨架勢","短暫強化格擋"],["震地拳","範圍攻擊並建立仇恨"]],"依賴精準的反應"]]},
+{k:"H",n:"治療",img:"cls-h",d:"負責恢復、淨化與預防傷害。三個治療職業都有基礎治療與復活能力，都能獨立擔任一般副本的補師。",c:[
+["聖詠者","Cantor","聖杖、聖典","直接治療與緊急救援很強。",[["光癒術","單體治療"],["神聖頌歌","群體恢復"],["洗禮","解除可淨化的異常"],["生命奇蹟","緊急大量治療"]],"預防傷害的能力較弱"],
+["自然祭司","Druid","木杖、自然圖騰","擅長持續恢復與區域支援。",[["生命萌芽","持續治療"],["森靈召喚","召喚治療精靈"],["萬物復甦","區域持續恢復"],["荊棘庇護","短暫減傷"]],"瞬間抬血較弱"],
+["星術師","Astromancer","星盤、水晶球","擅長預判傷害、護盾與增益。",[["星幕","單體護盾"],["星軌預言","對指定目標預防性減傷"],["群星結界","團隊護盾"],["星光共鳴","短暫的隊伍增益"]],"護盾耗盡後緊急恢復較弱"]]},
+{k:"D",n:"近戰輸出",img:"cls-m",d:"貼近敵人攻擊，看站位、機動和出手時機發揮。",c:[
+["劍舞者","Blade Dancer","雙劍、輕型長劍","高機動連斬與持續輸出。",[["疾風劍舞","高速連斬"],["迴旋刃","周身範圍斬擊"],["流光步","短距閃避或突進"],["斷月","強力收尾斬"]],"離開近戰範圍會中斷節奏"],
+["影刃","Shadowblade","雙匕首、短刃","潛行、爆發與弱點攻擊。",[["匿影","脫離一般敵人的視線"],["影縫","弱點突襲"],["夜刃連擊","短時間爆發"],["影遁","短距撤離或重新站位"]],"持續正面作戰較弱"],
+["龍槍士","Dragoon","長槍","突進、跳躍與中近距離穿刺。",[["穿雲突刺","直線穿刺"],["落星龍槍","躍起後落地範圍攻擊"],["龍牙連刺","連續攻擊"],["回龍步","後撤並調整距離"]],"跳躍落點與出招時機需要掌握"]]},
+{k:"D",n:"遠程輸出",img:"cls-r",d:"在遠距離攻擊，利用射程、地形和施法時機維持輸出。",c:[
+["獵弓手","Ranger","長弓、短弓","遠距射擊、陷阱與移動戰。",[["追風箭","快速精準射擊"],["箭雨","區域射擊"],["獵網陷阱","限制可控敵人的移動"],["撤步射擊","拉開距離同時攻擊"]],"近身被壓制時較弱"],
+["魔導士","Elementalist","法杖、魔導書","元素魔法與範圍爆發。",[["炎爆","火系範圍攻擊"],["霜環","冰系減速與控制"],["雷鏈","多目標雷擊"],["元素崩流","高威力元素爆發"]],"長時間施法容易受走位限制"],
+["召喚師","Summoner","召喚法典、契約法器","召喚魔法生物協戰，依戰況切換支援。",[["靈契召喚","召出契約生物"],["魔獸共鳴","強化召喚物"],["星獸撲擊","指揮召喚物攻擊"],["契靈回收","收回召喚物重新布陣"]],"召喚物被擊破時輸出下降"]]},
+{k:"S",n:"輔助",img:"cls-s",d:"用增益、弱化、控制與戰術支援提高全隊效率，也有一定輸出，但不能完全取代坦克或補師。",c:[
+["吟遊詩人","Bard","樂器、短弓","音樂增益與隊伍節奏支援。",[["行軍樂章","提升移動效率"],["戰意旋律","隊伍攻擊增益"],["安魂曲","短暫降低所受傷害"],["斷弦音","音波攻擊或打斷施法"]],"單人爆發較弱"],
+["魔械師","Machinist","魔械手砲、工具組","部署砲台與魔法器械進行戰術支援。",[["魔導砲台","部署自動攻擊裝置"],["星核護場","設置區域防護裝置"],["機巧爆彈","範圍攻擊"],["急速整備","回收或重新部署器械"]],"頻繁換位會降低部署效率"],
+["咒術師","Hexer","咒符、咒杖","弱化敵人、控制與結界。",[["蝕星咒","降低敵人防禦"],["縛影符","牽制可控敵人"],["逆咒結界","削弱區域內敵方的攻擊"],["破咒印","咒力攻擊"]],"遇到抗性高或免疫控制的敵人時需調整打法"]]}];
+let role=0;
+$('#roletabs').innerHTML=roles.map((r,i)=>`<button role="tab" data-i="${i}">${r.n}</button>`).join('');
+function showRole(i){
+role=i;const r=roles[i];
+$('#roleintro').textContent=r.d;const ri=$('#roleimg');ri.src='img/'+r.img+'.webp';ri.alt=r.n+'職業插圖';ri.style.animation='none';ri.offsetWidth;ri.style.animation='';
+$('#classlist').innerHTML=r.c.map(c=>`<div class="frame cls"><div class="top"><div class="rk">${r.k}</div><div><h3>${c[0]}</h3><small>${c[1]}｜${c[2]}</small></div></div><p style="font-size:15px;margin:0">${c[3]}</p><ul>${c[4].map(s=>`<li><b>${s[0]}</b>${s[1]}</li>`).join('')}</ul><p class="weak">${c[5]}</p></div>`).join('');
+document.querySelectorAll('#roletabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+}
+$('#roletabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRole(+b.dataset.i)});
+showRole(0);
+
+const life=[
+["製作","把材料變成成品",[
+["料理","Cooking","廚刀、鍋具、料理台、烤爐","日常餐點、旅行乾糧、團隊增益食品、宴會料理",["食材處理","火候掌握","風味調和","食材替代","宴席烹調","食譜研發"]],
+["釀造","Brewing","發酵桶、壓榨器、酒窖、蒸餾器","果酒、麥酒、花茶、無酒精飲料、宴會飲品",["原料壓榨","菌種調和","溫度管理","熟成封存","風味試飲","調飲"]],
+["鍛造","Smithing","鍛造爐、鐵砧、鐵錘、淬火槽","武器、防具、門把床架燭台等鐵件",["冶煉提純","合金調配","鍛打塑形","淬火回火","裝備修復","星核重鍛"]],
+["工藝","Handicraft","工作檯、木工鋸、雕刻刀、打磨工具","家具、餐具、首飾、樂器、住宅裝飾",["木材加工","精密雕刻","家具組裝","寶石鑲嵌","器皿燒製","設計拓印"]],
+["鍊金","Alchemy","研缽、蒸餾瓶、鍊金台、魔力容器","恢復藥劑、抗性藥水、採集輔助藥劑、工藝催化材料",["藥草萃取","素材調和","魔力穩定","藥劑精製","催化合成","配方解析"]],
+["裁縫","Tailoring","紡車、織機、剪刀、針線、染槽","布甲、禮服、便服、窗簾、抱枕、坐騎布飾",["紡紗織布","裁片打版","縫製成衣","染色印花","精細刺繡","衣物改造"]],
+["魔械工藝","Magitech","魔械台、精密工具、星核容器、測試裝置","住宅照明、魔法灌溉裝置、工坊器材、裝備零件",["零件加工","迴路刻寫","核心嵌裝","機構組裝","魔械校準","故障排查"]]]],
+["採集與培育","向大地取材，或親手養大",[
+["採集","Gathering","礦鎬、斧、採集鐮、材料袋","礦石、木材、藥草、星核碎片",["地脈感知","植物辨識","精準採掘","選擇性伐採","星核探採","素材保鮮"]],
+["釣魚","Fishing","釣竿、魚線、魚餌、魚簍","湖魚、海魚、夜行魚、魚類標本",["水域判讀","餌料調配","拋竿定位","控線遛魚","夜釣","深海垂釣"]],
+["栽培","Farming","鋤頭、種子、灌溉器、肥料","穀物、蔬果、藥草、料理香料",["整地播種","灌溉管理","養分調配","病害處理","作物育種","適期收穫"]],
+["畜牧","Husbandry","飼料槽、牧欄、刷具、收集容器","奶類、毛料、家畜幼崽",["飼料調配","畜群照護","牧場管理","乳品採收","毛料採收","畜群繁育"]],
+["園藝","Gardening","花鏟、剪枝剪、澆水壺、花盆","觀賞花卉、花束花環、婚禮與節慶造景",["花苗培育","嫁接繁殖","修枝造型","花色育成","景觀配置","花藝製作"]],
+["寵物培育","Pet Raising","飼料、照護用品、捕捉道具、訓練設施","觀賞寵物、合規坐騎",["習性觀察","友善誘引","合規捕捉","親密培養","基礎訓練","棲地布置"]]]],
+["探索與經營","走得更遠，或把生意做大",[
+["考古","Archaeology","探測器、毛刷、手鏟、拓印紙、記錄冊","收藏品、古文明家具配方、研究線索",["遺址勘查","精細發掘","銘文拓印","古物鑑定","碎片拼合","星圖解讀"]],
+["航海","Sailing","船隻、羅盤、海圖、帆索","商船護送、運輸委託、雙人出海",["海圖導航","風帆操控","氣象判讀","靠港作業","船體維修","海域勘查"]],
+["音樂演奏","Performance","豎琴、長笛、魯特琴、提琴、鼓","酒館、婚宴、廣場與住宅演出",["視譜演奏","即興變奏","節奏掌握","合奏協調","曲譜編寫","舞台表演"]],
+["商業","Trading","帳冊、展示櫃、倉庫、交易介面","玩家商店、製作訂單、商隊、拍賣交易",["行情分析","商品鑑價","採購議價","庫存管理","商路規劃","店鋪經營"]]]]];
+$('#lifelist').innerHTML=life.map(g=>`<div class="lifegroup"><h3>${g[0]}<small>${g[1]}</small></h3><div class="lifes">${g[2].map(s=>`<details class="frame life"><summary><i>${s[1].toUpperCase()}</i><b>${s[0]}</b><p>${s[3]}</p></summary><div class="sk"><div><b>工具</b>${s[2]}</div><div><b>技能</b>${s[4].join('、')}</div></div></details>`).join('')}</div></div>`).join('');
+
+const ic={
+holo:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><path d="M8 26a16 16 0 0 1 32 0v6H8z"/><path d="M8 32h32"/><circle cx="24" cy="18" r="3" stroke="#8fd3ff"/></svg>',
+home:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><path d="M8 22L24 9l16 13v17H8z"/><path d="M20 39V28h8v11"/><path d="M6 43h36" stroke="#8fd3ff"/></svg>',
+guild:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><path d="M24 6c-8 0-12 6-12 14v12l-4 6h32l-4-6V20c0-8-4-14-12-14z"/><circle cx="24" cy="42" r="3" stroke="#8fd3ff"/></svg>',
+coin:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><circle cx="24" cy="24" r="16"/><path d="M24 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" stroke="#8fd3ff"/></svg>',
+raid:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><path d="M10 38L34 14M30 10l8 8M14 30l4 4"/><path d="M38 38L14 14M18 10l-8 8M34 30l-4 4" stroke="#8fd3ff"/></svg>',
+app:'<svg viewBox="0 0 48 48" fill="none" stroke="#e9c46a" stroke-width="2"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M19 16h10M19 22h7" stroke="#8fd3ff"/></svg>'};
+const sys=[
+[ic.holo,"全息五感","登入後進入神經感官模擬，視覺、聽覺、觸覺、嗅覺與味覺都有。痛覺有強制上限，觸覺感度可以自己調。移動、戰鬥、施法都用身體動作和意念完成，系統介面是浮在視野裡的半透明視窗。"],
+[ic.raid,"副本與世界事件","從 1 人試煉、2 人雙人秘境、4 人小型副本，到 8 人高難團本與 24 人大型團本，還有開放地圖上的世界事件。高難度從不強迫參加；PVP 自願加入，主城和住宅區禁止強制攻擊。"],
+[ic.home,"住宅","湖畔、海景都有住宅區。可以和伴侶一起裝潢，也各自保留私人空間與訪客權限。住宅管理由白塔王都的露米負責。"],
+[ic.guild,"公會","有自己的領地、倉庫、工坊與禮拜堂。可以一起拚首通，也可以只是一群人釣魚聊天。"],
+[ic.coin,"經濟與星幣","以星幣交易，有拍賣行、玩家商店、私人交易與公會倉庫。現實付費只買訂閱、服裝、坐騎造型與裝飾，<b style=\"color:#f6eedb\">不賣頂級戰鬥裝備</b>。"],
+[ic.app,"Companion App","官方手機 App，不戴頭盔也能收發好友、伴侶與公會訊息，查看在線狀態、活動日程與副本預約，管理拍賣與部分生活委託。不能操控角色。"]];
+$('#syslist').innerHTML=sys.map(s=>`<div class="frame feat"><div class="ico">${s[0]}</div><h3 style="margin-bottom:8px">${s[1]}</h3><p style="margin:0">${s[2]}</p></div>`).join('');
+
+const fests=[["花神祭","春","花卉採集、庭院裝飾、雙人旅行"],["潮火祭","夏","海上競速、海釣、港灣煙火"],["幻月祭","秋","化裝舞會、迷宮、隱藏任務"],["星歸節","冬","雪地活動、交換禮物、年度紀念家具"]];
+$('#fests').innerHTML=fests.map(f=>`<div><span class="tag">${f[1]}</span><b style="margin-top:6px">${f[0]}</b>${f[2]}</div>`).join('');
+
+const faq=[
+["一定要打副本嗎？","不用。可以完全不碰副本，只靠生活職業、交易、旅行和經營住宅來玩。高難度內容從不強迫參加。"],
+["連續玩很久會被強制登出嗎？","不會。一般模式下，每連續登入 2 小時，系統會發一次健康提醒。開啟睡眠同步模式可以維持生理上的睡眠需求，允許夜間長時間登入。遊戲沒有固定的強制下線時限，只有偵測到生理異常、設備故障，或你自己預約登出時，才會啟動安全退出。"],
+["在遊戲裡吃東西、睡覺有用嗎？","遊戲裡的料理有真實的香味和口感，但不能補充現實的營養，遊戲中的傷勢也不會轉移到身上。登出後請記得喝水、吃飯、好好休息。"],
+["登入時有人按門鈴或打電話怎麼辦？","門鈴、白名單來電和設備異常，都會在視野角落跳出通知，不會錯過現實裡的事。"],
+["需要什麼設備？","家用主流是全息頭盔，搭配床或躺椅使用。高階的全息遊戲艙有環境調節與生理監測，適合長時間遊玩。"],
+["可以轉職嗎？","可以。採自由轉職，一個角色能培養多種職業，戰鬥中不可切換。生活職業也能自由兼修。"],
+["星誓是什麼？","《星界餘燼》的婚姻系統。完成儀式後兩人成為星誓伴侶，可以共用住宅並解鎖伴侶功能。星誓不具現實法律效力；解除不需對方同意，會有財產分配與隱私保護。"],
+["伴侶模式與親密權限（18+）","帳號須通過成年認證，雙方都要各自開啟親密權限，而且只能在住宅、私人房間這類私人空間使用。公開區域只開放擁抱、牽手、接吻和共舞。任何一方都能隨時喊系統中止。"],
+["遊戲裡認識的人，現實中認得出來嗎？","不一定。外貌、體型、種族與聲線都能自由調整，玩家也可以隱藏自己的現實資料與登入狀態。"],
+["要花錢才能變強嗎？","不用。現實付費只買訂閱、服裝、坐騎造型與裝飾，頂級戰鬥裝備只能在遊戲裡取得。"]];
+$('#faqlist').innerHTML=faq.map(f=>`<details class="frame"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
